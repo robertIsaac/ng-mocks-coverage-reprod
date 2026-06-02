@@ -1,13 +1,24 @@
 import { TestBed } from '@angular/core/testing';
 import { App } from './app';
-import { MockComponents } from 'ng-mocks';
 import { Foo } from './foo/foo';
+import { Component } from '@angular/core';
+
+@Component({
+  selector: 'app-foo',
+  template: '',
+})
+class MockFoo {}
 
 describe('App', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [App, MockComponents(Foo)],
-    }).compileComponents();
+      imports: [App],
+    })
+      .overrideComponent(App, {
+        remove: { imports: [Foo] },
+        add: { imports: [MockFoo] },
+      })
+      .compileComponents();
   });
 
   it('should create the app', () => {
