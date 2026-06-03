@@ -1,4 +1,4 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { Foo } from './foo/foo';
 
 @Component({
@@ -7,5 +7,4 @@ import { Foo } from './foo/foo';
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {
-}
+export class App {}
